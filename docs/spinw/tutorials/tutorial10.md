@@ -8,7 +8,7 @@ This example shows how to calculate the spin wave spectrum of the square lattice
 
 ### Crystal & magnetic structure
 
-Using sw_model, the crystal and magnetic structure are readily available. Using the 'squareAF' option, a square lattice Heisenberg Antiferromagnet with S = 1 and J = 1 is created.
+Using [sw_model](#sw-model), the crystal and magnetic structure are readily available. Using the `'squareAF'` option, a square lattice Heisenberg Antiferromagnet with $S = 1$ and $J = 1$ is created.
 
 ```matlab
 sq = sw_model('squareAF',1,0);
@@ -37,7 +37,8 @@ be used instead!
 
 ### Spin wave
 
-We need to define a grid in reciprocal space, here we use the (Qh, Qk, 0) square lattice plane by calling ndgrid() function.
+We need to define a grid in reciprocal space, here we use the $(hk0)$ square lattice plane by calling the
+[ndgrid](https://www.mathworks.com/help/matlab/ref/ndgrid.html) function.
 
 ```matlab
 nQ = 201;
@@ -53,7 +54,7 @@ Q = [Qh(:) Qk(:) Ql(:)]';
 
 ### Spin wave spectrum
 
-We calculates the spin wave spectrum at the list of Q points, bin the diagonal of the spin-spin correlation function (Sxx+Syy+Szz) in energy and convolute with a finite instrumental resolution.
+We calculates the spin wave spectrum at the list of $Q$ points, bin the diagonal of the spin-spin correlation function (`Sxx+Syy+Szz`) in energy and convolute with a finite instrumental resolution.
 
 ```matlab
 spec = sq.spinwave(Q);
@@ -63,17 +64,18 @@ spec = sw_egrid(spec,'component','Sxx+Syy+Szz','Evect',Ev);
 spec = sw_instrument(spec,'dE',0.1);
 ```
 
-### Creat the Q map
+### Create the Q map
 
-The calculated intensity map is stored in spec.swConv, we reshape it into a 3D matrix using Matlab commands.
+The calculated intensity map is stored in `spec.swConv`, we reshape it into a 3D matrix using Matlab commands.
 
 ```matlab
 spec3D = reshape(spec.swConv,nE-1,nQ,nQ);
 ```
 
-### Plotting E=const cut
+### Plotting constant energy cut
 
-A constant energy cut takes the (Eidx,:,:) elements of the matrix and plots it using the Matlab function imagesc(). We also integrate in energy the same way Horace does by taking the average of the points and rescaling with the energy bin size.
+A constant energy cut takes the `(Eidx,:,:)` elements of the matrix and plots it using the Matlab function [imagesc](https://www.mathworks.com/help/matlab/ref/imagesc.html).
+We also integrate in energy the same way Horace does by taking the average of the points and rescaling with the energy bin size.
 
 ```matlab
 Ecut = [3.5 4.0]; %meV
@@ -95,7 +97,10 @@ colorbar
 
 ### Constant energy cut using Horace
 
-We can do the same cut much easyer using Horace (http://horace.isis.rl.ac.uk). Assuming that Horace is installed and initialized we can do the same constant energy cut with just three steps. First we create an empty d3d object that defines the (h,k,0) plane with ranges in momentum and energy. Second we call Horace to fill up the empty d3d object with the simulated spin wave data and finally we plot a constant energy cut.
+We can do the same cut much more easily using Horace [http://horace.isis.rl.ac.uk](http://horace.isis.rl.ac.uk).
+Assuming that Horace is installed and initialized we can do the same constant energy cut with just three steps.
+First we create an empty `d3d` object that defines the $(hk0)$ plane with ranges in momentum and energy.
+Second we call Horace to fill up the empty `d3d` object with the simulated spin wave data and finally we plot a constant energy cut.
 
 ```matlab
 if ~exist('sqw','file')
@@ -120,7 +125,7 @@ Horace is not installed. Exiting....
 
 ### Spaghetti plot using Horace
 
-Horace can be also used to generate cuts along certain line in the Brillouin zone. The advantage of this approach is that it can be better combined with data treatment in Horace. Where the sample plot can be calculated on real pixel data using the spaghetti_plot function.
+Horace can be also used to generate cuts along certain line in the Brillouin zone. The advantage of this approach is that it can be better combined with data treatment in Horace, where the sample plot can be calculated on real pixel data using the `spaghetti_plot` function.
 
 ```matlab
 Qlist  = [0 0 0;0 1/2 0;1/2 1/2 0;0 0 0];

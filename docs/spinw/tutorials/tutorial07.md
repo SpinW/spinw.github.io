@@ -4,7 +4,7 @@
 
 ## k=0 Kagome antiferromagnet
 
-We create a lattice with space group "P -3" where all first neighbor bonds are symmetry equivalent and add a magnetic Cr+ with S=1 spin.
+We create a lattice with space group $P\bar{3}$ where all first neighbor bonds are symmetry equivalent and add a magnetic Cu$^+$ with $S=1$ spin.
 
 ### Define the lattice
 
@@ -80,7 +80,7 @@ plot(AFkagome,'range',[3 3 1])
 
 ### Generate magnetic structure
 
-We create a k = (0 0 0) magnetic structure, with the three spin directions in the unit cell (120 degree between neighbors). The spin vector components are given in the coordinate system of the lattice vectors (abc).
+We create a $k = (0 0 0)$ magnetic structure, with the three spin directions in the unit cell (120$^{\circ}$ between neighbors). The spin vector components are given in the coordinate system of the lattice vectors ($abc$).
 
 ```matlab
 S0 = [1 -2 1; 2 -1 -1; 0 0 0];

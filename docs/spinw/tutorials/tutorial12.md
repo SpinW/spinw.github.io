@@ -4,7 +4,7 @@
 
 ## Triangular lattice AF with easy plane anisotropy
 
-We create a triangular lattice in the **ab**-plane with Cr3+ magnetic atoms with spin quantum number S=3/2.
+We create a triangular lattice in the $ab$-plane with Cr$^{3+}$ magnetic atoms with spin quantum number $S=\frac{3}{2}$.
 
 ### Define the lattice
 
@@ -22,7 +22,9 @@ plot(tri,'range',[2 2 1])
 
 ### Magnetic Hamiltonian
 
-We create first neighbor natiferromagnetic interactions in the **ab**-plane with J = 1 meV and a weak easy-plane anisotropy in the **ab**-plane. On the crystal structure plot, the red ellipsoids symbolize the easy-plane anisotropy, where easy directions are shown by the longer principal axis directions of the ellipsoid.
+We create first neighbor antiferromagnetic interactions in the $ab$-plane with $J = 1$ meV and a weak easy-plane anisotropy in the $ab$-plane.
+On the crystal structure plot, the red ellipsoids symbolize the easy-plane anisotropy,
+where easy directions are shown by the longer principal axis directions of the ellipsoid.
 
 ```matlab
 tri.addmatrix('value',1,'label','J','color','SteelBlue')
@@ -38,7 +40,9 @@ plot(tri,'range',[2 2 1])
 
 ### Magnetic structure
 
-we define the 120 degree ground state magnetic structure in the **ab**-plane with ordering wave vector of **k**=(1/3,1/3,0). Due to the anisotropy, the normal vector to the spin plane is **n**=(0,0,1) and we can use a single unit cell to describe the magnetic structure, since it is a single-k structure: nExt=(1,1,1).
+We define the 120$^{\circ}$ ground state magnetic structure in the $ab$-plane with ordering wave vector of $\mathbf{k}=(\frac{1}{3},\frac{1}{3},0)$.
+Due to the anisotropy, the normal vector to the spin plane is $\mathbf{n}=(0,0,1)$ and we can use a single unit cell to describe the magnetic structure,
+since it is a single-$k$ structure: `nExt=(1,1,1)`.
 
 ```matlab
 tri.genmagstr('mode','helical','S',[0; 1; 0],'k',[1/3 1/3 0],'n', [0 0 1]);
@@ -51,7 +55,12 @@ plot(tri,'range',[2 2 1],'magColor','purple','baseShift',[0;-1;0],'atomLegend',f
 
 ### Spin wave spectrum
 
-We calculate the spin wave spectrum using the incommensurate magnetic structure in the (H,H,0) reciprocal space direction. In this direction, there are two magnetic Bragg peaks at (1/3,1/3,0) and (2/3,2/3,0). There are three spin wave modes: S(Q,omega) and S(Q+/-k,omega) due to the incommensurate ordering wave vector. There is one Goldstone mode at the magnetic Bragg peaks. By plotting only selected spin wave polarisations we can see, that the gapped modes at the Bragg peaks are polarised along the **c**-axis, while the Goldstone mode has a polarisation in the easy-plane.
+We calculate the spin wave spectrum using the incommensurate magnetic structure in the $(h,h,0)$ reciprocal space direction.
+In this direction, there are two magnetic Bragg peaks at $(\frac{1}{3},\frac{1}{3},0)$ and $(\frac{2}{3},\frac{2}{3},0)$.
+There are three spin wave modes: $S(\mathbf{Q},\omega)$ and $S(\mathbf{Q}\pm\mathbf{k},\omega)$ due to the incommensurate ordering wave vector.
+There is one Goldstone mode at the magnetic Bragg peaks.
+By plotting only selected spin wave polarisations we can see that the gapped modes at the Bragg peaks are polarised along the $c$-axis,
+while the Goldstone mode has a polarisation in the easy-plane.
 
 ```matlab
 triSpec = tri.spinwave({[0 0 0] [1 1 0] 500});
@@ -89,7 +98,9 @@ added to its diagonal!
 
 ### Plotting with Horace
 
-The convoluted color spin wave spectra also can be plotted using the Horace package, see: [[http://horace.isis.rl.ac.uk]]. The spectrum will be calculated in the (H,K,0) plane and a constant energy cut is plotted. The disp2sqw_eval() function can be called Horace objects with any dimensions.
+The convoluted color spin wave spectra also can be plotted using the Horace package, see: [http://horace.isis.rl.ac.uk](http://horace.isis.rl.ac.uk).
+The spectrum will be calculated in the $(h,k,0)$ plane and a constant energy cut is plotted.
+The `disp2sqw_eval()` function can be called on Horace objects with any dimensions.
 
 ```matlab
 % Finite energy resolution is simulated by convoluting the spectra with a

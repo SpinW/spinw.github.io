@@ -2,9 +2,11 @@
 
 # Tutorial 11
 
-## Spin wave spectrum of La2CuO4
+## Spin wave spectrum of La$_2$CuO$_4$
 
-Crystal structure of La2CuO4 contains Cu2+ atoms with S = 1/2 spin on a square lattice. Exchange parameters are taken from the paper: R. Coldea, Phys. Rev. Lett. **86**, 5377 (2001). The exchanges are corrected for the ring exchange but the energy renormalization factor included in the paper is not applied.
+Crystal structure of La$_2$CuO$_4$ contains Cu$^{2+}$ atoms with $S = \frac{1}{2}$ spin on a square lattice.
+Exchange parameters are taken from the paper: [R. Coldea, Phys. Rev. Lett. **86**, 5377 (2001)](https://doi.org/10.1103/PhysRevLett.86.5377).
+The exchanges are corrected for the ring exchange but the energy renormalization factor included in the paper is not applied.
 
 ### Define the model
 
@@ -25,7 +27,8 @@ plot(lacuo,'range',[2 2 1])
 
 ### Magnon dispersion and intensity
 
-We plot the magnon dispersion and the neutron scattering intensity that can be directly compared to the paper. We manually apply the quantum renormalization factor on the energies.
+We plot the magnon dispersion and the neutron scattering intensity that can be directly compared to the paper.
+We manually apply the quantum renormalization factor on the energies.
 
 ```matlab
 Zc = 1.18;

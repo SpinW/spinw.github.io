@@ -4,7 +4,7 @@
 
 ## k=0 Kagome antiferromagnet with DM interaction
 
-We create the lattice with 'P -3' space group and magnetic Cu+ with S=1 spin.
+We create the lattice with $P\bar{3}$ space group and magnetic Cu$^+$ with $S=1$ spin.
 
 ### Define the lattice
 
@@ -22,7 +22,12 @@ swplot.zoom(4)
 
 ### Create bonds and Hamiltonian
 
-Generate the list of bonds and assign a Heisenberg exchange and weak Dzyaloshinskii-Moriya interaction to the fisrt neighbor bonds. The DM interaction vector can be easily created using the spinw.setmatrix function. The corresponding spinw.getmatrix method determines the symmetry allowed components of the DM vector. On the structure plot, the DM interaction vector is symbolized by a vector in the middle of the bond, pointing in the direction of the DM vector. Also important that the bonds are directional, that is shown by the arrows pointing from one atom to another. If one changes the direction of a bond, the corresponding DM vector has to be flipped as well.
+Generate the list of bonds and assign a Heisenberg exchange and weak Dzyaloshinskii-Moriya interaction to the fisrt neighbor bonds.
+The DM interaction vector can be easily created using the [spinw.setmatrix](#spinw-setmatrix) function.
+The corresponding [spinw.getmatrix](#spinw-getmatrix) method determines the symmetry allowed components of the DM vector.
+On the structure plot, the DM interaction vector is symbolized by a vector in the middle of the bond, pointing in the direction of the DM vector.
+Also important that the bonds are directional, that is shown by the arrows pointing from one atom to another.
+If one changes the direction of a bond, the corresponding DM vector has to be flipped as well.
 
 ```matlab
 DMkag.gencoupling('maxDistance',7)
@@ -54,7 +59,8 @@ ans =
 
 ### Generate magnetic structure
 
-We create a k = (0 0 0) magnetic structure, with the three spin directions in the unit cell (120 degree between neighbors). The spin vector components are given in the coordinate system of the lattice vectors (abc) and spinw.genmagstr normalizes the moment length to the previously given spin quantum number in the spinw.addatom method.
+We create a $k = (0 0 0)$ magnetic structure, with the three spin directions in the unit cell (120$^{\circ}$ between neighbors).
+The spin vector components are given in the coordinate system of the lattice vectors ($abc$) and [spinw.genmagstr](#spinw-genmagstr) normalizes the moment length to the previously given spin quantum number in the [spinw.addatom](#spinw-addatom) method.
 
 ```matlab
 S0 = [1 -2 1; 2 -1 -1; 0 0 0];

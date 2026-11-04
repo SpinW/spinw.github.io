@@ -2,9 +2,10 @@
 
 # Tutorial 14
 
-## Spin wave disperion of YVO3
+## Spin wave disperion of YVO$_3$
 
-We compare our results with the model from: C. Ulrich, et al. PRL 91, 257202 (2003). see [[http://prl.aps.org/abstract/PRL/v91/i25/e257202]] We create crystal structure of YVO3 in the pseudocubic unit cell, doubled along c-axis. The magnetic atoms are V4+ with spin quantum number S=1/2.
+We compare our results with the model from: [C. Ulrich, et al. PRL 91, 257202 (2003)](http://prl.aps.org/abstract/PRL/v91/i25/e257202).
+We create crystal structure of YVO$_3$ in the pseudocubic unit cell, doubled along $c$-axis. The magnetic atoms are V$^{4+}$ with spin quantum number $S=\frac{1}{2}$.
 
 ### Define the lattice
 

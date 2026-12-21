@@ -4,7 +4,7 @@
 
 ## Ferromagnetic kagome lattice
 
-We create the kagome lattice with up to 4th neighbor interactions. The symmetry related atoms are denoted by MCu1(i)_j, where i is the index of independent atomic positions, j is the index of the generated atomic positions of the i-th independent position.
+We create the kagome lattice with up to 4th neighbor interactions. The symmetry related atoms are denoted by MCu1($i$)$_j$, where $i$ is the index of independent atomic positions, $j$ is the index of the generated atomic positions of the $i$-th independent position.
 
 ### Define the lattice
 
@@ -39,7 +39,10 @@ ans =
 
 ### Define Hamiltonian
 
-We add couplings up to 4th neighbor interactions. If the generation of the bond tables would depend on distance, J3a, J3b and J3c would be equivalent. However using the 'P -3' space group the three type of bonds are inequivalent, as physically expected in real systems (J3a goes through an intermediate magnetic atom, while the other two bonds are not).
+We add couplings up to 4th neighbor interactions.
+If the generation of the bond tables would depend on distance, `J3a`, `J3b` and `J3c` would be equivalent.
+However using the $P\bar{3}$ space group the three type of bonds are inequivalent,
+as physically expected in real systems (`J3a` and `J3c` go through an intermediate magnetic atom, while `J3b` does not).
 
 ```matlab
 kagome4.gencoupling('maxDistance',7);
@@ -102,7 +105,7 @@ ans =
 
 ### Magnetic structure
 
-For strong FM 1str neighbour and weak further neighbor interaction the ground state is ferromagnetic.
+For strong FM 1st neighbour and weak further neighbour interaction the ground state is ferromagnetic.
 
 ```matlab
 kagome4.genmagstr('mode','helical','k',[0 0 0],'n',[0 1 0],'S',[0 1 0]');

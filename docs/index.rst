@@ -167,18 +167,23 @@ Our Partners
    * - .. image:: _static/img/ess_logo.png
           :alt: European Spallation Source
           :class: partner-logo
+          :target: https://ess.eu/
      - .. image:: _static/img/isis_logo.png
           :alt: ISIS, Science & Technology Facilities Council
           :class: partner-logo
+          :target: https://www.isis.stfc.ac.uk/
      - .. image:: _static/img/psi_logo.png
           :alt: Paul Scherrer Institut
           :class: partner-logo
-   * - .. image:: _static/img/hzb_logo.gif
+          :target: https://www.psi.ch/
+   * - .. image:: _static/img/hzb_logo.png
           :alt: Helmholtz-Zentrum Berlin
           :class: partner-logo
+          :target: https://www.helmholtz-berlin.de/
      - .. image:: _static/img/nbia_logo.png
           :alt: Niels Bohr International Academy
           :class: partner-logo
+          :target: https://nbia.nbi.ku.dk
      -
 
 .. toctree::

@@ -4,7 +4,7 @@
 
 ## Spin wave spectrum of LiNiPO4
 
-Spin wave model from: T. Jensen, et al., PRB 79, 6 (2009) http://arxiv.org/abs/0902.2288 or http://prb.aps.org/abstract/PRB/v79/i9/e092413 We define only the magnetic atoms of LiNiPO4
+Spin wave model from: [T. Jensen, et al., PRB 79, 6 (2009)](http://prb.aps.org/abstract/PRB/v79/i9/e092413) ([arxiv version](http://arxiv.org/abs/0902.2288)). We define only the magnetic atoms of LiNiPO$_4$
 
 ### Define the lattice
 
@@ -22,7 +22,7 @@ plot(linipo)
 
 ### Magnetic Hamiltonian
 
-Fitted parameters of the Hamiltonian taken from the paper at T = 1.5 K (the anisotropy values are wrong in the paper, they are corrected from the thesis of T. Jensen).
+Fitted parameters of the Hamiltonian taken from the paper at $T = 1.5$ K (the anisotropy values are wrong in the paper, they are corrected from the thesis of T. Jensen).
 
 ```matlab
 Jbc =  1.036;
@@ -58,7 +58,7 @@ swplot.zoom(1.4)
 
 ### Magnetic structure
 
-We define the antiferromagnetic structure along the c-axis by direct input of the moment components.
+We define the antiferromagnetic structure along the $c$-axis by direct input of the moment components.
 
 ```matlab
 linipo.genmagstr('mode','direct','S',[0 0 0 0; 0 0 0 0; 1 -1 -1 1])
@@ -66,7 +66,7 @@ linipo.genmagstr('mode','direct','S',[0 0 0 0; 0 0 0 0; 1 -1 -1 1])
 
 ### Spin wave spectrum
 
-We calculate spin wave dispersion to compare with Figure 1 (a-c) in the paper. We use sw_omegasum() function to eliminate zero intensity spin wave modes from the lineplots.
+We calculate spin wave dispersion to compare with Figure 1 (a-c) in the paper. We use [sw_omegasum](#sw-omegasum) function to eliminate zero intensity spin wave modes from the lineplots.
 
 ```matlab
 linipoSpec = linipo.spinwave({[0 1 0] [2 1 0]});
@@ -114,7 +114,7 @@ swplot.subfigure(1,3,1)
 
 ### Mode crossing
 
-On the last figure, the two spin wave mode cross each other, where the order of the modes are reversed. This is a general feature of numercial eigenvalue calculations, where it is hard to follow the eigenvalues and eigenvectors through accidental degeneracy points. However at every Q point the physical quantities (mode+assigned intensity) are always right.
+On the last figure, the two spin wave mode cross each other, where the order of the modes are reversed. This is a general feature of numerical eigenvalue calculations, where it is hard to follow the eigenvalues and eigenvectors through accidental degeneracy points. However at every $Q$ point the physical quantities (mode+assigned intensity) are always right.
 
 ```text
 Written by

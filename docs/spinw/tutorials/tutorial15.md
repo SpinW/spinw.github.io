@@ -2,13 +2,15 @@
 
 # Tutorial 15
 
-## Spin wave spectrum of Ba3NbFe3Si2O14
+## Spin wave spectrum of Ba$_3$NbFe$_3$Si$_2$O$_{14}$
 
-Here we model the spin wave spectrum of Ba3NbFe3Si2O14 chiral compound. The crystal structure is taken from PRL **101**, 247201 (2008), [[http://dx.doi.org/10.1103/PhysRevLett.101.247201]]. The spin wave model parameters are taken from PRL **106**, 207201 (2011), [[http://dx.doi.org/10.1103/PhysRevLett.106.207201]].
+Here we model the spin wave spectrum of Ba$_3$NbFe$_3$Si$_2$O$_{14}$ chiral compound.
+The crystal structure is taken from [PRL **101**, 247201 (2008)](http://dx.doi.org/10.1103/PhysRevLett.101.247201).
+The spin wave model parameters are taken from [PRL **106**, 207201 (2011)](http://dx.doi.org/10.1103/PhysRevLett.106.207201).
 
 ### Crystal structure
 
-We define only the magnetic atoms in of the crystal that are Fe3+ ions with spin quantum number of 5/2.
+We define only the magnetic atoms in of the crystal that are Fe$^{3+}$ ions with spin quantum number of $S=\frac{5}{2}$.
 
 ```matlab
 banb = spinw;
@@ -24,7 +26,12 @@ plot(banb,'range',[-0.5 1.5;-0.5 1.5;0 0.5])
 
 ### Chrality
 
-We define three chiral properties of the crystal and magnetic order: * epsilon_T: crystal chirality, in our case we select J3-J5 interactions according to the chirality (J5>J3). * epsilon_Delta: Chirality of the triangular units. * epsilon_H: Sense of rotation of the spin helices along the c-axis (right handed rotation is positive). The three property are related: eT = eD*eH.
+We define three chiral properties of the crystal and magnetic order: 
+  * $\epsilon_T$: crystal chirality, in our case we select the `J3`-`J5` interactions according to the chirality ($J_5 > J_3$).
+  * $\epsilon_{\Delta}$: Chirality of the triangular units.
+  * $\epsilon_H$: Sense of rotation of the spin helices along the c-axis (right handed rotation is positive).
+
+The three property are related: $\epsilon_T = \epsilon_{\Delta} \times \epsilon_H$.
 
 ```matlab
 eD = -1;
@@ -34,7 +41,8 @@ eT = eD*eH;
 
 ### Magnetic Hamiltonian
 
-We define the magnetic Hamiltonian depending on the epsilon_T crystal chirality. We neglect the Dzyaloshinskii-Moriya interaction, that can be introduced in a straightforward manner.
+We define the magnetic Hamiltonian depending on the $\epsilon_T$ crystal chirality.
+We neglect the Dzyaloshinskii-Moriya interaction, that can be introduced in a straightforward manner.
 
 ```matlab
 J1 = 0.85;
@@ -72,7 +80,9 @@ swplot.zoom(1.3)
 
 ### Magnetic structure
 
-We fix the magnetic structure with the predefined chirality. The magnetic ordering wave vector is **k**=(0,0,e_H*1/7), the spins are lying in the **ab**-plane and we use a single cell to describe the structure (default value of nExt = [1 1 1]). We plot the triangular plane magnetic structure.
+We fix the magnetic structure with the predefined chirality.
+The magnetic ordering wave vector is $\mathbf{k}=(0,0,\epsilon_H/7)$, the spins are lying in the $ab$-plane and we use a single cell to describe the structure (default value of `nExt = [1 1 1]`).
+We plot the triangular plane magnetic structure.
 
 ```matlab
 S0 = [1 -1/2 -1/2;0 eD*sqrt(3)/2 -eD*sqrt(3)/2;0 0 0];
@@ -91,7 +101,8 @@ Mag0 = banb.mag_str;
 
 ### Alternatively we optimize the magnetic structure
 
-First we find the propagation vector, then determine the moment directions. We find a slightly lower energy by allowing a tiny deviation from the propagation vector of [0 0 1/7].
+First we find the propagation vector, then determine the moment directions.
+We find a slightly lower energy by allowing a tiny deviation from the propagation vector of $\mathbf{k}=(0, 0, \frac{1}{7})$.
 
 ```matlab
 banb.optmagk
@@ -127,7 +138,11 @@ ans =
 
 ### Spin wave spectrum
 
-We calculate the spin wave spectrum and compare it to published results. Since the momentum transfer vector **Q** has opposite sign in SpinW and in the published PRL paper, we change the sign manually here. Also for direct comparison, we calculate the spin-spin correlation function in the coordinate system commonly used for polarised neutron scattering (x||Q, z perpendicular to the scattering plane). To define the scattering plane, we give two reciprocal space vectors in that plane: **u**=(0,1,0) and **v**=(0,0,1).
+We calculate the spin wave spectrum and compare it to published results.
+Since the momentum transfer vector $\mathbf{Q}$ has opposite sign in SpinW and in the published PRL paper, we change the sign manually here.
+Also for direct comparison, we calculate the spin-spin correlation function in the coordinate system commonly used for polarised neutron scattering
+(x$\parallel$Q, z perpendicular to the scattering plane).
+To define the scattering plane, we give two reciprocal space vectors in that plane: $\mathbf{u}=(0,1,0)$ and $\mathbf{v}=(0,0,1)$.
 
 ```matlab
 banbSpec = banb.spinwave({[0 -1 1] [0 -1 -2] 500});
@@ -154,7 +169,7 @@ added to its diagonal!
 
 ### Chiral correlations
 
-We plot the imaginary part of the spin-spin correlation function: Myz-Mzy that are components in the Q coordinate system, this agrees well with Fig. 5 of PRL **106**, 207201 (2011).
+We plot the imaginary part of the spin-spin correlation function: `Myz-Mzy` that are components in the Q coordinate system, this agrees well with Fig. 5 of PRL **106**, 207201 (2011).
 
 ```matlab
 figure

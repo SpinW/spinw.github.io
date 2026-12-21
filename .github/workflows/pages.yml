@@ -25,7 +25,6 @@ jobs:
           sudo apt install libegl1 libxcb-cursor0 xvfb virtualgl libxcb-icccm4 libxcb-keysyms1 libxcb-shape0 libxkbcommon-x11-0
 
           git clone https://github.com/spinw/pySpinW
-          cd pySpinW && git checkout docs_update && cd ..
           mv pySpinW ..
           # Start the Xvfb server
           Xvfb :0 -screen 0 1024x768x24 +extension GLX +render -noreset >> xsession.log 2>&1 &
